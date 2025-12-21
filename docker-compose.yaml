@@ -1,0 +1,7 @@
+version: '0.9 DEMO'
+services:
+  bot:
+    build: .
+    container_name: yotabot
+    env_file:
+      - .env

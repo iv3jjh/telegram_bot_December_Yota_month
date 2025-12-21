@@ -1,0 +1,7 @@
+{
+  "nominativi": ["II0YOTA", "II3YOTA", "II5YOTA", "II6YOTA" ,"II7YOTA","II9YOTA"],
+
+  "bande": ["160m","80m","60m","40m","30m","20m","17m","15m","12m","10m","6m","2m","70cm"],
+  
+  "modi": ["SSB","CW","FT8","FT4","RTTY","PSK31","SSTV","FM"]
+}
