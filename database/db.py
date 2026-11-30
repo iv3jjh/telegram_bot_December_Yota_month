@@ -8,12 +8,13 @@ SCHEMA_FILE = os.path.join(os.path.dirname(__file__), "schema.sql") # Schema del
 def initDatabase():
 
     '''
-    Ci assicuriamo che il DB del bot esista
+    Ci assicuriamo che il DB del bot esista e abilitiamo WAL mode per accessi concorrenti
     '''
 
-    # if not os.path.exists(DB_FILE): # Per questioni di testing tolgo questa condizione
-    with sqlite3.connect(DB_FILE) as conn,open(SCHEMA_FILE,'r') as dbSchema:
-        conn.executescript(dbSchema.read())
+    with sqlite3.connect(DB_FILE) as conn:
+        conn.execute("PRAGMA journal_mode=WAL;")
+        with open(SCHEMA_FILE,'r') as dbSchema:
+            conn.executescript(dbSchema.read())
 
 def getNominativi():
     with sqlite3.connect(DB_FILE) as conn:
@@ -99,3 +100,12 @@ def removeAttivo(operatore:str):
             curs = conn.cursor()
             curs.execute("DELETE FROM attivi WHERE operatore = ?",(operatore,))
             conn.commit()
+
+def updateTeam(nominativo: str, team: str) -> bool:
+    """Aggiorna il team speciale associato a un nominativo personale."""
+    with sqlite3.connect(DB_FILE) as conn:
+        curs = conn.cursor()
+        curs.execute("UPDATE nominativi SET team = ? WHERE nominativo = ?", (team, nominativo))
+        conn.commit()
+        return curs.rowcount > 0
+

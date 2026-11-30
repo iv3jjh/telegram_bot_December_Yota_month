@@ -20,11 +20,17 @@ load_dotenv()
 
 # Setup 
 BOT_TOKEN = os.getenv("BOT_TOKEN")
-LOG_CHANNEL_ID = int(os.getenv("LOG_CHANNEL_ID"))
+log_chan_raw = os.getenv("LOG_CHANNEL_ID")
+LOG_CHANNEL_ID = int(log_chan_raw.strip()) if log_chan_raw and log_chan_raw.strip().lstrip("-").isdigit() else None
 YOTA_API_KEY = os.getenv("YOTA_API_KEY")
 
-# Caricamento delle liste
-with open("config_data.json",'r') as cf:
+# Admin Telegram IDs (separati da virgola in .env, default con l'ID dell'utente se non specificato)
+admin_ids_raw = os.getenv("ADMIN_IDS", "1117430713")
+ADMIN_IDS = [int(x.strip()) for x in admin_ids_raw.split(",") if x.strip().isdigit()]
+
+# Caricamento delle liste (usando percorso assoluto rispetto al file)
+CONFIG_JSON_PATH = os.path.join(os.path.dirname(__file__), "config_data.json")
+with open(CONFIG_JSON_PATH, 'r') as cf:
     configData = dict(json.load(cf))
 
 NOMINATIVI_SPECIALI = configData.get("nominativi",[])

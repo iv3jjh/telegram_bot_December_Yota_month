@@ -18,11 +18,12 @@ from handler.attiva import getAttiva
 from handler.listaAttivi import printAttivi
 from handler.modifica import getModfica
 from handler.fine import getFine
+from handler.admin import getAdminHandlers
 
-# logging.basicConfig(
-#     format="%(asctime)s - %(name)s - %(levelname)s - %(message)s",
-#     level=logging.INFO
-# )
+logging.basicConfig(
+    format="%(asctime)s - %(name)s - %(levelname)s - %(message)s",
+    level=logging.INFO
+)
 
 app = Application.builder().token(BOT_TOKEN).build()
 
@@ -38,6 +39,10 @@ app.add_handler(printAttivi()) # ATTIVI -- OK
 app.add_handler(getModfica()) # MODIFICA BANDA E COLLEGAMENTO 
 app.add_handler(getFine()) # FINE ATTIVAZIONE (** SENZA API **)
 app.add_handler(getCmds()) # COMANDI - OK
+
+# Comandi amministratore
+for admin_handler in getAdminHandlers():
+    app.add_handler(admin_handler)
 
 # Avvio
 if __name__ == "__main__":

@@ -1,3 +1,6 @@
 .env
 __pycache__
 *.db
+log_backups/
+*.adi
+*.adif

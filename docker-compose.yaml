@@ -1,7 +1,22 @@
-version: '0.9 DEMO'
 services:
   bot:
     build: .
     container_name: yotabot
+    restart: unless-stopped
     env_file:
       - .env
+    volumes:
+      - ./database:/yotabot/database
+
+  sqlite-web:
+    build: .
+    container_name: yotabot-web
+    restart: unless-stopped
+    depends_on:
+      - bot
+    volumes:
+      - ./database:/yotabot/database
+    ports:
+      # Rilegato a 127.0.0.1 sul server: accessibile in modo sicuro via SSH Tunnel dal portatile
+      - "127.0.0.1:8080:8080"
+    command: sqlite_web /yotabot/database/bot.db --port 8080 --host 0.0.0.0 --no-browser
